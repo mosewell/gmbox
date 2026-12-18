@@ -1,0 +1,36 @@
+# Build output
+/target/
+/dist/
+
+# Vendored cross-compilation toolchain: Zig, the fake sysroot, the apt cache
+# and the cargo-installed helpers that build-windows.sh downloads.
+# Everything here is recreatable, and together it is about 1 GB.
+/.toolchain/
+
+# Mail data: the mbox itself and the search index gmbox builds beside it.
+# Never commit either - the sample mbox is about 10 GB, its index about 370 MB.
+/data/
+*.mbox
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Run log written next to the executable
+gmbox.log
+*.log
+
+# Screenshots captured while checking the UI
+/shots/
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note: Cargo.lock is deliberately NOT ignored.  gmbox is an application, so
+# the lock file belongs in the repository and pins the dependency versions.
